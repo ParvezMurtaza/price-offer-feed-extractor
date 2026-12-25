@@ -1,0 +1,16 @@
+{
+  "productUrls": [
+    "https://www.allbirds.com/products/mens-wool-runners"
+  ],
+  "storeDomains": [],
+  "maxProductsPerStore": 25,
+  "enableChangeTracking": true,
+  "baselineStoreName": "price-offer-baselines",
+  "includeVariants": true,
+  "includeRawJsonLd": false,
+  "includeUnbilledRecords": false,
+  "maxConcurrency": 5,
+  "timeoutSeconds": 15,
+  "maxRetries": 2,
+  "respectRobotsTxt": true
+}
