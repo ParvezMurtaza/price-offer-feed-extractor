@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Product Price, Stock & Offer Extractor Output",
+  "description": "Structured product pricing, stock status, variant breakdown, and run summary.",
+  "properties": {
+    "products": {
+      "type": "string",
+      "title": "Extracted Products Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary JSON",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

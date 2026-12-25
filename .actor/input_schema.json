@@ -1,0 +1,107 @@
+{
+  "title": "Product Price, Stock & Offer Extractor Input",
+  "description": "Provide public product URLs and/or Shopify storefront domains to extract normalized pricing, stock, SKU, GTIN, and offer data. Optional change tracking compares each run against the previous baseline.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "productUrls": {
+      "title": "Product Page URLs",
+      "type": "array",
+      "description": "List of public e-commerce product URLs to extract (supports Shopify, WooCommerce, Magento, BigCommerce, and any page with Schema.org JSON-LD, Microdata, or OpenGraph tags).",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.allbirds.com/products/mens-wool-runners"
+      ]
+    },
+    "storeDomains": {
+      "title": "Shopify Store Domains (Auto-Discover Products)",
+      "type": "array",
+      "description": "Optional list of storefront domains or URLs (e.g. 'allbirds.com'). Queries /products.json (with robots/sitemap awareness) to pull product feeds automatically.",
+      "editor": "stringList",
+      "default": []
+    },
+    "maxProductsPerStore": {
+      "title": "Max Products per Store Domain",
+      "type": "integer",
+      "description": "Maximum number of products to pull per store domain when using auto-discovery.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50
+    },
+    "enableChangeTracking": {
+      "sectionCaption": "Price & Stock Change Tracking",
+      "title": "Enable Price & Stock Diff Tracking",
+      "type": "boolean",
+      "description": "Compare each extracted product against the last saved run snapshot in an Apify Key-Value Store and output previousPrice, priceChange, priceChangePct, stockChanged, and changeStatus.",
+      "default": true
+    },
+    "baselineStoreName": {
+      "title": "Baseline Key-Value Store Name",
+      "type": "string",
+      "description": "Named Apify Key-Value Store used to persist product baselines across scheduled runs (letters, numbers, hyphens only). Use distinct names for separate watchlists.",
+      "editor": "textfield",
+      "default": "price-offer-baselines"
+    },
+    "includeVariants": {
+      "sectionCaption": "Output Options",
+      "title": "Include Variant Details",
+      "type": "boolean",
+      "description": "Include per-variant price, compare-at price, SKU, and availability inside each product record (capped at 50 variants per product).",
+      "default": true
+    },
+    "includeRawJsonLd": {
+      "title": "Include Raw JSON-LD Blocks",
+      "type": "boolean",
+      "description": "Attach raw parsed JSON-LD script blocks (capped at ~100 KB) for debugging or downstream LLM enrichment.",
+      "default": false
+    },
+    "includeUnbilledRecords": {
+      "title": "Save Failed / No-Product Records",
+      "type": "boolean",
+      "description": "When enabled, saves non-product or failed URL records to the dataset for debugging (non-billable: only 'ok' records trigger pay-per-event charges).",
+      "default": false
+    },
+    "maxConcurrency": {
+      "sectionCaption": "Performance & Reliability",
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Maximum number of URLs fetched simultaneously.",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 5
+    },
+    "timeoutSeconds": {
+      "title": "HTTP Timeout (seconds)",
+      "type": "integer",
+      "description": "Per-request HTTP timeout in seconds.",
+      "minimum": 5,
+      "maximum": 60,
+      "default": 15
+    },
+    "maxRetries": {
+      "title": "Max Retries on 429 / 5xx",
+      "type": "integer",
+      "description": "Retry attempts with exponential backoff for transient server or rate-limit errors.",
+      "minimum": 0,
+      "maximum": 4,
+      "default": 2
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt",
+      "type": "boolean",
+      "description": "Check each domain's robots.txt before fetching product pages.",
+      "default": true
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration (Optional)",
+      "type": "object",
+      "description": "Optional Apify Proxy settings. Most public storefronts work without proxies; enable only if a target site rate-limits datacenter IPs.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": false
+      }
+    }
+  },
+  "required": [],
+  "additionalProperties": true
+}

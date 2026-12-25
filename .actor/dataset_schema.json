@@ -1,0 +1,391 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string"
+      },
+      "finalUrl": {
+        "type": "string"
+      },
+      "domain": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "no_product_found",
+          "low_confidence",
+          "blocked_by_robots",
+          "failed"
+        ]
+      },
+      "billable": {
+        "type": "boolean"
+      },
+      "httpStatus": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "fetchedAt": {
+        "type": "string"
+      },
+      "elapsedMs": {
+        "type": "integer"
+      },
+      "sourceParser": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "confidence": {
+        "type": "string",
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          "none"
+        ]
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "brand": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "sku": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "gtin": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "mpn": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "category": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "canonicalUrl": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "imageUrl": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "images": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "price": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "compareAtPrice": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "lowPrice": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "highPrice": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "discountPct": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "availability": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "inStock": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "ratingValue": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "reviewCount": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "variantCount": {
+        "type": "integer"
+      },
+      "variants": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sku": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "price": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "compareAtPrice": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inStock": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "availability": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "previousPrice": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "priceChange": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "priceChangePct": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "previousInStock": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "stockChanged": {
+        "type": "boolean"
+      },
+      "changeStatus": {
+        "type": "string",
+        "enum": [
+          "not_tracked",
+          "new",
+          "unchanged",
+          "price_dropped",
+          "price_increased",
+          "back_in_stock",
+          "out_of_stock",
+          "price_and_stock_changed"
+        ]
+      },
+      "lastCheckedAt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "rawJsonLd": {
+        "type": [
+          "array",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "url",
+      "domain",
+      "status",
+      "billable",
+      "fetchedAt",
+      "elapsedMs",
+      "confidence",
+      "changeStatus"
+    ],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Products Overview",
+      "transformation": {
+        "fields": [
+          "title",
+          "brand",
+          "price",
+          "compareAtPrice",
+          "discountPct",
+          "currency",
+          "inStock",
+          "changeStatus",
+          "priceChange",
+          "sku",
+          "sourceParser",
+          "confidence",
+          "domain",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Product",
+            "format": "text"
+          },
+          "brand": {
+            "label": "Brand",
+            "format": "text"
+          },
+          "price": {
+            "label": "Price",
+            "format": "number"
+          },
+          "compareAtPrice": {
+            "label": "Compare At",
+            "format": "number"
+          },
+          "discountPct": {
+            "label": "Discount %",
+            "format": "number"
+          },
+          "currency": {
+            "label": "Currency",
+            "format": "text"
+          },
+          "inStock": {
+            "label": "In Stock",
+            "format": "boolean"
+          },
+          "changeStatus": {
+            "label": "Change",
+            "format": "text"
+          },
+          "priceChange": {
+            "label": "\u0394 Price",
+            "format": "number"
+          },
+          "sku": {
+            "label": "SKU",
+            "format": "text"
+          },
+          "sourceParser": {
+            "label": "Parser",
+            "format": "text"
+          },
+          "confidence": {
+            "label": "Confidence",
+            "format": "text"
+          },
+          "domain": {
+            "label": "Store",
+            "format": "text"
+          },
+          "url": {
+            "label": "URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}
